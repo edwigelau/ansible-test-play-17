@@ -1,0 +1,20 @@
+---
+- hosts: ws
+  become: yes
+  tasks:
+    - name: Create file
+      file:
+        path: /tmp/playbooks
+        state: touch
+    - name: Create a directory
+      file: 
+       path: /tmp/learning
+       state: directory
+    - name: Create group
+      group:     
+       name: Security
+       state: present
+    - name: Install Apache
+      command: sudo yum install http -y
+    - name: Check Uptime
+      shell: uptime  

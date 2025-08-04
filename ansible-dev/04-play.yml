@@ -1,0 +1,27 @@
+---
+- hosts: db
+  become: yes
+  ignore_errors: yes
+  vars:
+      l_name: Laure
+  tasks:
+    - name: check memory
+      command: free -m
+      register: mem_output
+    - name: Display memory output.
+      debug:
+          var: mem_output.stdout
+    - name: Display vars
+      debug:
+        var: l_name
+    - name: Debug module
+      debug:
+        msg: " hello from my playbook"
+    - name: Create file
+      file:
+        path: /tmp/test
+        state: touch
+      register: file_output
+
+
+

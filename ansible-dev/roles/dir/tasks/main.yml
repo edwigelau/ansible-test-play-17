@@ -1,0 +1,7 @@
+#---
+# tasks file for dir
+#- name: Create directory
+  #win_file:
+    #path: "{{ dir_path }}"
+    #state: directory
+    #mode: "{{ dir_mode }}"
